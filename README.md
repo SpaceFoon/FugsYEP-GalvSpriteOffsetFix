@@ -33,4 +33,4 @@ This plugin is open source. If it saves you time, you can support ongoing work t
 
 ## License and credit
 
-MIT. See [LICENSE](LICENSE). Credit Fugahagen if you wish.
+MIT for SpaceFoon's own work in this patch only: see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md). Yanfly's and Galv's plugins are not included and are not MIT licensed; follow [Yanfly's terms](http://www.yanfly.moe/wiki/Category:Yanfly_Engine_Plugins#Terms_of_Use) and [Galv's terms](https://galvs-scripts.com/terms-of-use/), and credit both. Credit Fugahagen for this patch if you wish.
