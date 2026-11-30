@@ -4,12 +4,18 @@
 
 /*:
  * @target MV 1.63
- * @plugindesc v1.0.0 Patch for compatibility between Galv's Cam Control and Yanfly's Event Sprite Offset plugins.
- * @version 1.0.0
+ * @plugindesc v1.1.0 Patch for compatibility between Galv's Cam Control and Yanfly's Event Sprite Offset plugins.
+ * @version 1.1.0
  * @author Fugahagen
  *
  * @help This plugin patches the compatibility issue between Galv's Cam Control
  * and Yanfly's Event Sprite Offset plugins.
+ *
+ * Galv's camera borrows screenX for map coordinates that have no sprite
+ * offset. This patch gives those targets an offset of zero and then runs the
+ * method that was already there.
+ *
+ * Load order: put this plugin BELOW YEP_EventSpriteOffset.
  *
  * ============================================================================
  *  Plugin Parameters
@@ -53,6 +59,7 @@
  * Version History
  * ============================================================================
  *
+ * 1.1.0 - [2026-11-30]: Rewritten as a wrapper; contains no other plugin's code.
  * 1.0.0 - [2024-03-30]: Initial release
  *
  * ============================================================================
@@ -62,11 +69,19 @@
 // Patch for Sprite Offset Compatibility
 //=============================================================================
 (function () {
+  const previousScreenX = Game_CharacterBase.prototype.screenX;
+
+  function noOffset() {
+    return 0;
+  }
+
   Game_CharacterBase.prototype.screenX = function () {
-    var value = Yanfly.EvSpOf.Game_CharacterBase_screenX.call(this);
     if (typeof this.spriteOffsetX === "function") {
-      value += this.spriteOffsetX();
+      return previousScreenX.apply(this, arguments);
     }
-    return Math.round(value);
+    // Read everything from the real target, adding only the missing method.
+    const target = Object.create(this);
+    target.spriteOffsetX = noOffset;
+    return previousScreenX.apply(target, arguments);
   };
 })();
