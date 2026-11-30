@@ -27,6 +27,10 @@ A compatibility patch for RPG Maker MV 1.6.3 that fixes the `SpriteOffsetX` conf
 
 The patch has no parameters or plugin commands.
 
+## Support development
+
+This plugin is open source. If it saves you time, you can support ongoing work through [GitHub Sponsors](https://github.com/sponsors/SpaceFoon).
+
 ## License and credit
 
 MIT. See [LICENSE](LICENSE). Credit Fugahagen if you wish.
